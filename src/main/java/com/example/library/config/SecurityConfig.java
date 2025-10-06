@@ -43,8 +43,14 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http.csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        // permitir register, login y acceso libre a /api/books, /api/loans y /api/users
-                        .requestMatchers("/auth/**", "/api/auth/**", "/api/books", "/api/loans", "/api/users").permitAll()
+                        // Permitir libre acceso a Auth y a todos los endpoints de Books, Loans y Users (incluyendo /id)
+                        .requestMatchers(
+                                "/auth/**",
+                                "/api/auth/**",
+                                "/api/books/**",
+                                "/api/loans/**",
+                                "/api/users/**"
+                        ).permitAll()
                         .anyRequest().authenticated()
                 )
                 .httpBasic();
